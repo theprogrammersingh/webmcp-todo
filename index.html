@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Todo App</title>
+    <meta name="description" content="A clean, modern, and simple todo application storing data locally.">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1>My Tasks</h1>
+            <button id="add-btn" class="primary-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                New Task
+            </button>
+        </header>
+
+        <main>
+            <div id="todo-list" class="todo-list">
+                <!-- Todo items will be injected here -->
+            </div>
+            <div id="empty-state" class="empty-state hidden">
+                <p>No tasks yet. Add one to get started!</p>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add/Edit Todo Modal -->
+    <div id="modal-overlay" class="modal-overlay hidden">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 id="modal-title">Add New Task</h2>
+                <button id="close-modal-btn" class="icon-btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="input-group">
+                    <label for="todo-title-input">Title</label>
+                    <input type="text" id="todo-title-input" placeholder="What needs to be done?">
+                </div>
+                <div class="input-group">
+                    <label for="todo-desc-input">Description</label>
+                    <textarea id="todo-desc-input" rows="4" placeholder="Add some details..."></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="cancel-btn" class="secondary-btn">Cancel</button>
+                <button id="save-btn" class="primary-btn">Save Task</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- View Todo Modal -->
+    <div id="view-modal-overlay" class="modal-overlay hidden">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 id="view-modal-title" class="view-title">Task Title</h2>
+                <button id="close-view-modal-btn" class="icon-btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p id="view-modal-desc" class="view-desc">Task description goes here.</p>
+                <div class="view-meta">
+                    <p id="view-modal-date" class="view-date">Created on: ...</p>
+                    <div class="view-id-container">
+                        <span class="view-id-label">Task ID:</span>
+                        <code id="view-modal-id">...</code>
+                        <button id="copy-id-btn" class="icon-btn sm" title="Copy ID" aria-label="Copy task ID">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
